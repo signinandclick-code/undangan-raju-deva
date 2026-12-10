@@ -408,69 +408,88 @@ html.has-motion .cover-overlay.cover-ready .cover-step {
 }
 
 .cover-mahkota {
-  width: 128px;
+  width: 134px;
   height: auto;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   animation: floatSoft 5.4s ease-in-out infinite alternate;
 }
 
 .desktop-rd-monogram {
-  width: 94px;
+  width: 98px;
   height: auto;
-  margin: 0 auto 10px;
-  filter: drop-shadow(0 4px 12px rgba(126, 17, 23, 0.14));
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 4px 14px rgba(126, 17, 23, 0.14));
   animation: floatSoft 5.4s ease-in-out infinite alternate;
 }
 
 .hero-rd-monogram {
-  width: 84px;
+  width: 88px;
   height: auto;
-  margin: 0 auto 10px;
-  filter: drop-shadow(0 4px 10px rgba(126, 17, 23, 0.12));
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 4px 12px rgba(126, 17, 23, 0.12));
   animation: floatSoft 5.4s ease-in-out infinite alternate;
 }
 
-/* Highlighted Wedding Hashtag Pill (#jadimasaDEVAnRAJU) */
-.hashtag-pill {
+/* Cover Editorial Hashtag Line (#jadimasaDEVAnRAJU — airy, no chunky pill) */
+.cover-hashtag-line {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.hashtag-hairline {
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hashtag-inline-text {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--maroon-deep);
+}
+
+/* Signature Hashtag Accent (Hero & Closing — refined gold-rimmed label, clickable to copy) */
+.hashtag-signature {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 5px 15px;
   border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  border: 1px solid var(--gold);
-  background: linear-gradient(135deg, rgba(126, 17, 23, 0.94), rgba(150, 41, 47, 0.92));
-  color: #fff6ea;
-  box-shadow: 0 6px 18px rgba(126, 17, 23, 0.22);
-}
-
-.hashtag-pill--cover {
-  background: rgba(255, 249, 243, 0.92);
+  background: rgba(200, 157, 84, 0.11);
+  border: 1px solid rgba(200, 157, 84, 0.65);
   color: var(--maroon-deep);
-  border: 1.2px solid var(--gold);
-  box-shadow: 0 6px 16px rgba(107, 38, 34, 0.12);
-  margin-bottom: 4px;
-}
-
-.hashtag-pill-logo {
-  width: 21px;
-  height: auto;
-  display: block;
-}
-
-.hashtag-pill--hero {
-  margin-top: 12px;
-  padding: 6px 16px;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
 }
 
-.hashtag-pill--closing {
-  padding: 6px 16px;
-  font-size: 0.74rem;
+.hashtag-signature:hover {
+  background: rgba(200, 157, 84, 0.2);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.hashtag-signature.is-copied {
+  background: #1f6b44;
+  border-color: #1f6b44;
+  color: #fff;
+}
+
+.hashtag-signature--hero {
+  margin-top: 12px;
+}
+
+.hashtag-signature--closing {
+  margin-top: 2px;
 }
 
 @keyframes floatSoft {
@@ -837,12 +856,13 @@ html.has-motion .motion-active .hero-step {
 .hero-date-pill {
   display: inline-block;
   margin-top: 14px;
-  padding: 6px 16px;
+  padding: 6px 10px;
   border-top: 1px solid var(--gold);
   border-bottom: 1px solid var(--gold);
   font-family: var(--font-serif);
-  font-size: 0.82rem;
-  letter-spacing: 0.14em;
+  font-size: clamp(0.74rem, 3.4vw, 0.84rem);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
   color: var(--rose-dark);
 }
 
@@ -1413,51 +1433,104 @@ html.has-motion .section-floral[data-anim].is-visible {
   margin: 0 0 18px;
 }
 
-/* Gallery Hashtag Spotlight Card */
+/* Gallery Hashtag Spotlight Card — Royal Burgundy & Champagne Gold Editorial Highlight */
 .hashtag-spotlight {
   position: relative;
   z-index: 6;
   max-width: 356px;
-  margin: 0 auto 24px;
-  padding: 18px 18px 20px;
-  background: linear-gradient(155deg, rgba(255, 250, 244, 0.96), rgba(247, 236, 224, 0.92));
-  border: 1.4px solid var(--gold);
-  border-radius: 18px;
-  box-shadow: var(--shadow-soft);
+  margin: 0 auto 26px;
+  padding: 26px 22px 24px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(232, 198, 126, 0.18), transparent 62%),
+    linear-gradient(155deg, #6f1017 0%, #520a10 58%, #3c060b 100%);
+  border: 1.2px solid rgba(226, 191, 123, 0.72);
+  box-shadow: 0 16px 36px rgba(74, 10, 15, 0.24);
   text-align: center;
+  overflow: hidden;
+}
+
+.hashtag-spotlight-frame {
+  position: absolute;
+  inset: 8px;
+  border-radius: 13px;
+  border: 1px solid rgba(232, 198, 126, 0.34);
+  pointer-events: none;
 }
 
 .hashtag-spotlight-logo {
-  width: 44px;
+  position: relative;
+  width: 56px;
   height: auto;
-  margin: 0 auto 8px;
+  margin: 0 auto 10px;
+  filter: brightness(1.62) saturate(1.12) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
 }
 
-.hashtag-spotlight-label {
+.hashtag-spotlight-eyebrow {
+  position: relative;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
   margin: 0 0 6px;
 }
 
 .hashtag-spotlight-tag {
+  position: relative;
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.38rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: var(--maroon-deep);
-  margin: 0 0 12px;
+  color: #fdf1d6;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+  margin: 0 0 8px;
   word-break: break-word;
 }
 
-.btn-copy-mini {
-  padding: 7px 16px;
+.hashtag-spotlight-label {
+  position: relative;
+  font-family: var(--font-sans);
   font-size: 0.74rem;
+  line-height: 1.55;
+  color: rgba(250, 236, 222, 0.84);
+  margin: 0 auto 16px;
+  max-width: 270px;
+}
+
+.btn-gold-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 205, 138, 0.78);
+  background: rgba(237, 205, 138, 0.12);
+  color: #fdf1d6;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.22s ease, transform 0.2s ease, border-color 0.22s ease;
+}
+
+.btn-gold-outline:hover {
+  background: rgba(237, 205, 138, 0.24);
+  border-color: #f7deb0;
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   SECTION 6B: WEDDING GIFT (DOMPET DIGITAL & KIRIM KADO)
+   SECTION 6B: WEDDING GIFT (LUXURY BANK CARDS & KIRIM KADO)
    ========================================================================== */
+.gift-section {
+  padding-bottom: 64px;
+}
+
 .gift-stack {
   position: relative;
   z-index: 6;
@@ -1468,151 +1541,250 @@ html.has-motion .section-floral[data-anim].is-visible {
   margin: 0 auto;
 }
 
-.gift-card {
+.bank-card {
   position: relative;
-  background: rgba(255, 250, 245, 0.94);
-  border: 1.4px solid var(--border-gold);
-  border-radius: 20px;
-  padding: 22px 20px 22px;
-  box-shadow: var(--shadow-soft);
-  text-align: center;
+  border-radius: 18px;
+  padding: 20px 20px 18px;
+  text-align: left;
+  background:
+    radial-gradient(circle at 92% 14%, rgba(240, 206, 136, 0.2), transparent 52%),
+    linear-gradient(135deg, #741219 0%, #550b11 54%, #3c060a 100%);
+  border: 1.2px solid rgba(226, 191, 123, 0.65);
+  box-shadow: 0 14px 32px rgba(74, 10, 15, 0.22), inset 0 1px 0 rgba(255, 240, 212, 0.18);
+  color: #fdf3e4;
+  overflow: hidden;
 }
 
-.gift-card--bank {
-  background: linear-gradient(150deg, #fffdf9 0%, #f9efe3 100%);
-  border: 1.4px solid rgba(200, 157, 84, 0.62);
+.bank-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(125deg, rgba(255, 244, 224, 0.08) 0%, transparent 42%, rgba(232, 198, 126, 0.05) 100%);
+  pointer-events: none;
 }
 
-.gift-card-top {
+.bank-card-watermark {
+  position: absolute;
+  right: -10px;
+  bottom: -14px;
+  width: 118px;
+  height: auto;
+  opacity: 0.11;
+  filter: brightness(2);
+  pointer-events: none;
+}
+
+.bank-card-head {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border-gold);
+  margin-bottom: 18px;
 }
 
-.bank-pill {
-  display: inline-flex;
+.bank-chip {
+  display: flex;
   align-items: center;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--maroon-deep), var(--maroon));
-  border: 1px solid var(--gold);
-  color: #fff8f2;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
 }
 
-.gift-type-tag {
+.bank-brand {
+  text-align: right;
+  line-height: 1.15;
+}
+
+.bank-wordmark {
+  display: block;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 1.12rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  color: #f9e6bf;
+}
+
+.bank-sub {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 600;
+  color: rgba(249, 230, 191, 0.72);
+  margin-top: 2px;
+}
+
+.bank-card-body {
+  position: relative;
+  z-index: 2;
 }
 
 .bank-number {
   font-family: var(--font-sans);
-  font-size: 1.42rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--maroon-deep);
-  margin: 0 0 6px;
-}
-
-.bank-holder {
-  font-family: var(--font-serif);
-  font-size: 0.88rem;
-  color: var(--text-body);
+  font-size: 1.34rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #fffaf0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.24);
   margin: 0 0 16px;
 }
 
-.gift-actions {
+.bank-card-footer {
   display: flex;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(237, 205, 138, 0.22);
 }
 
-.btn-copy-account {
-  padding: 9px 22px;
-  font-size: 0.78rem;
+.bank-holder-wrap {
+  min-width: 0;
+}
+
+.bank-holder-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(249, 230, 191, 0.72);
+  margin-bottom: 2px;
+}
+
+.bank-holder-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff8ec;
+}
+
+.btn-gold-copy {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 221, 168, 0.85);
+  background: linear-gradient(135deg, #f3d79e, #d7a95a);
+  color: #4a0a0f;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, filter 0.2s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.btn-gold-copy:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
 }
 
 .btn-copy-account.is-copied,
 .btn-copy-mini.is-copied {
   background: #1f6b44;
-  border-color: #1f6b44;
+  border-color: #2f8c5b;
   color: #fff;
 }
 
 .gift-card--physical {
-  border: 1.3px dashed var(--gold);
-  background: rgba(255, 250, 245, 0.9);
+  position: relative;
+  border-radius: 18px;
+  padding: 24px 20px 22px;
+  background: linear-gradient(155deg, #fffdf9 0%, #f8efe4 100%);
+  border: 1.2px solid rgba(200, 157, 84, 0.62);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.gift-card--physical::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 157, 84, 0.26);
+  pointer-events: none;
 }
 
 .gift-icon-badge {
+  position: relative;
   width: 44px;
   height: 44px;
   margin: 0 auto 10px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(126, 17, 23, 0.08);
-  border: 1px solid var(--border-gold);
+  background: linear-gradient(145deg, rgba(126, 17, 23, 0.09), rgba(200, 157, 84, 0.14));
+  border: 1px solid rgba(200, 157, 84, 0.52);
   color: var(--maroon-deep);
 }
 
 .gift-physical-eyebrow {
+  position: relative;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
   margin: 0 0 4px;
 }
 
 .gift-physical-title {
+  position: relative;
   font-family: var(--font-display);
-  font-size: 1.24rem;
+  font-size: 1.22rem;
   font-weight: 600;
   color: var(--maroon-deep);
-  margin: 0 0 6px;
+  margin: 0 0 10px;
+}
+
+.gift-physical-divider {
+  width: 48px;
+  height: 1px;
+  margin: 0 auto 12px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.gift-physical-recipient-label {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 3px;
 }
 
 .gift-physical-recipient {
+  position: relative;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
-  color: var(--text-body);
+  font-size: 0.84rem;
+  color: var(--maroon-deep);
   margin: 0 0 12px;
 }
 
-.gift-address-pending {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 8px;
-  text-align: left;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(200, 157, 84, 0.11);
-  border: 1px solid rgba(200, 157, 84, 0.36);
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
+.gift-address-note {
+  position: relative;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.82rem;
   line-height: 1.55;
   color: var(--rose-dark);
-}
-
-.pending-dot {
-  flex: 0 0 8px;
-  width: 8px;
-  height: 8px;
-  margin-top: 6px;
-  border-radius: 50%;
-  background: var(--gold);
+  margin: 0 auto;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(200, 157, 84, 0.09);
+  border: 1px solid rgba(200, 157, 84, 0.25);
 }
 
 .gallery-grid {
@@ -1890,7 +2062,7 @@ html.has-motion .section-floral[data-anim].is-visible {
 }
 
 .closing-monogram img {
-  width: 68px;
+  width: 72px;
   height: auto;
   margin: 0 auto;
 }
@@ -1930,22 +2102,6 @@ html.has-motion .section-floral[data-anim].is-visible {
   text-align: center;
   padding: 36px 22px 44px;
   position: relative;
-}
-
-.footer-monogram {
-  width: 44px;
-  height: auto;
-  margin: 0 auto 10px;
-  filter: brightness(1.38) saturate(1.08);
-}
-
-.footer-hashtag {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--gold-soft);
-  margin: 0 0 16px;
 }
 
 .footer-credit-label {
