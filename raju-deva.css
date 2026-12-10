@@ -408,10 +408,69 @@ html.has-motion .cover-overlay.cover-ready .cover-step {
 }
 
 .cover-mahkota {
-  width: 146px;
+  width: 128px;
   height: auto;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   animation: floatSoft 5.4s ease-in-out infinite alternate;
+}
+
+.desktop-rd-monogram {
+  width: 94px;
+  height: auto;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 4px 12px rgba(126, 17, 23, 0.14));
+  animation: floatSoft 5.4s ease-in-out infinite alternate;
+}
+
+.hero-rd-monogram {
+  width: 84px;
+  height: auto;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 4px 10px rgba(126, 17, 23, 0.12));
+  animation: floatSoft 5.4s ease-in-out infinite alternate;
+}
+
+/* Highlighted Wedding Hashtag Pill (#jadimasaDEVAnRAJU) */
+.hashtag-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, rgba(126, 17, 23, 0.94), rgba(150, 41, 47, 0.92));
+  color: #fff6ea;
+  box-shadow: 0 6px 18px rgba(126, 17, 23, 0.22);
+}
+
+.hashtag-pill--cover {
+  background: rgba(255, 249, 243, 0.92);
+  color: var(--maroon-deep);
+  border: 1.2px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(107, 38, 34, 0.12);
+  margin-bottom: 4px;
+}
+
+.hashtag-pill-logo {
+  width: 21px;
+  height: auto;
+  display: block;
+}
+
+.hashtag-pill--hero {
+  margin-top: 12px;
+  padding: 6px 16px;
+  font-size: 0.72rem;
+}
+
+.hashtag-pill--closing {
+  padding: 6px 16px;
+  font-size: 0.74rem;
 }
 
 @keyframes floatSoft {
@@ -443,7 +502,7 @@ html.has-motion .cover-overlay.cover-ready .cover-step {
   font-size: 0.9rem;
   letter-spacing: 0.14em;
   color: var(--rose-dark);
-  margin: 0 0 12px;
+  margin: 0 0 6px;
 }
 
 .guest-box {
@@ -690,7 +749,7 @@ html.has-motion .motion-active .hero-floral {
   z-index: 8;
   width: 84%;
   max-width: 310px;
-  padding: 46px 24px 44px;
+  padding: 36px 24px 34px;
   text-align: center;
   background: rgba(255, 248, 242, 0.8);
   backdrop-filter: blur(6px);
@@ -1351,7 +1410,209 @@ html.has-motion .section-floral[data-anim].is-visible {
   font-style: italic;
   font-size: 0.9rem;
   color: var(--rose-ink);
-  margin: 0 0 22px;
+  margin: 0 0 18px;
+}
+
+/* Gallery Hashtag Spotlight Card */
+.hashtag-spotlight {
+  position: relative;
+  z-index: 6;
+  max-width: 356px;
+  margin: 0 auto 24px;
+  padding: 18px 18px 20px;
+  background: linear-gradient(155deg, rgba(255, 250, 244, 0.96), rgba(247, 236, 224, 0.92));
+  border: 1.4px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.hashtag-spotlight-logo {
+  width: 44px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.hashtag-spotlight-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: 0 0 6px;
+}
+
+.hashtag-spotlight-tag {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--maroon-deep);
+  margin: 0 0 12px;
+  word-break: break-word;
+}
+
+.btn-copy-mini {
+  padding: 7px 16px;
+  font-size: 0.74rem;
+}
+
+/* ==========================================================================
+   SECTION 6B: WEDDING GIFT (DOMPET DIGITAL & KIRIM KADO)
+   ========================================================================== */
+.gift-stack {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 356px;
+  margin: 0 auto;
+}
+
+.gift-card {
+  position: relative;
+  background: rgba(255, 250, 245, 0.94);
+  border: 1.4px solid var(--border-gold);
+  border-radius: 20px;
+  padding: 22px 20px 22px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.gift-card--bank {
+  background: linear-gradient(150deg, #fffdf9 0%, #f9efe3 100%);
+  border: 1.4px solid rgba(200, 157, 84, 0.62);
+}
+
+.gift-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.bank-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--maroon-deep), var(--maroon));
+  border: 1px solid var(--gold);
+  color: #fff8f2;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.gift-type-tag {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.bank-number {
+  font-family: var(--font-sans);
+  font-size: 1.42rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--maroon-deep);
+  margin: 0 0 6px;
+}
+
+.bank-holder {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: var(--text-body);
+  margin: 0 0 16px;
+}
+
+.gift-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-copy-account {
+  padding: 9px 22px;
+  font-size: 0.78rem;
+}
+
+.btn-copy-account.is-copied,
+.btn-copy-mini.is-copied {
+  background: #1f6b44;
+  border-color: #1f6b44;
+  color: #fff;
+}
+
+.gift-card--physical {
+  border: 1.3px dashed var(--gold);
+  background: rgba(255, 250, 245, 0.9);
+}
+
+.gift-icon-badge {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(126, 17, 23, 0.08);
+  border: 1px solid var(--border-gold);
+  color: var(--maroon-deep);
+}
+
+.gift-physical-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 4px;
+}
+
+.gift-physical-title {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: var(--maroon-deep);
+  margin: 0 0 6px;
+}
+
+.gift-physical-recipient {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--text-body);
+  margin: 0 0 12px;
+}
+
+.gift-address-pending {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(200, 157, 84, 0.11);
+  border: 1px solid rgba(200, 157, 84, 0.36);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--rose-dark);
+}
+
+.pending-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--gold);
 }
 
 .gallery-grid {
@@ -1624,6 +1885,20 @@ html.has-motion .section-floral[data-anim].is-visible {
   margin-bottom: 4px;
 }
 
+.closing-monogram {
+  margin: 8px auto 4px;
+}
+
+.closing-monogram img {
+  width: 68px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.closing-hashtag-wrap {
+  margin: 4px 0 12px;
+}
+
 .turut-box {
   margin-top: 10px;
   padding-top: 12px;
@@ -1655,6 +1930,22 @@ html.has-motion .section-floral[data-anim].is-visible {
   text-align: center;
   padding: 36px 22px 44px;
   position: relative;
+}
+
+.footer-monogram {
+  width: 44px;
+  height: auto;
+  margin: 0 auto 10px;
+  filter: brightness(1.38) saturate(1.08);
+}
+
+.footer-hashtag {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold-soft);
+  margin: 0 0 16px;
 }
 
 .footer-credit-label {

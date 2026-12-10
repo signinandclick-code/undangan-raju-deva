@@ -261,9 +261,9 @@
   }
 
   /* ========================================================================
-     5. COUNTDOWN TO RESEPSI: MINGGU, 17 JANUARI 2027 08:00 WIB (+07:00)
+     5. COUNTDOWN TO RESEPSI: MINGGU, 17 JANUARI 2027 10:00 WIB (+07:00)
      ======================================================================== */
-  const targetMs = Date.parse("2027-01-17T08:00:00+07:00");
+  const targetMs = Date.parse("2027-01-17T10:00:00+07:00");
   const cdDays = document.getElementById("cdDays");
   const cdHours = document.getElementById("cdHours");
   const cdMinutes = document.getElementById("cdMinutes");
@@ -294,6 +294,55 @@
   }
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
+
+  /* ========================================================================
+     5B. ONE-TAP COPY FOR BANK ACCOUNTS & WEDDING HASHTAG
+     ======================================================================== */
+  async function copyTextSafe(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // fall through to textarea fallback
+      }
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    let resetTimer = null;
+    btn.addEventListener("click", async () => {
+      const val = btn.getAttribute("data-copy") || "";
+      const defaultLabel = btn.getAttribute("data-copy-label") || "Salin";
+      const labelEl = btn.querySelector("span") || btn;
+      const ok = await copyTextSafe(val);
+      if (resetTimer) window.clearTimeout(resetTimer);
+      if (ok) {
+        btn.classList.add("is-copied");
+        labelEl.textContent = "Berhasil Disalin";
+      } else {
+        labelEl.textContent = val;
+      }
+      resetTimer = window.setTimeout(() => {
+        btn.classList.remove("is-copied");
+        labelEl.textContent = defaultLabel;
+      }, 2400);
+    });
+  });
 
   /* ========================================================================
      6. GALLERY LIGHTBOX
@@ -511,9 +560,9 @@
         : "Kepada Yth. Bapak/Ibu/Saudara/i,\n\n";
       const text =
         `${greeting}Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\n` +
-        `Dengan memohon Rahmat dan Ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri Resepsi Pernikahan *Raju & Deva* pada Minggu, 17 Januari 2027 di The Sultan Convention Center Palembang.\n\n` +
+        `Dengan memohon Rahmat dan Ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri Resepsi Pernikahan *Raju & Deva* pada Minggu, 17 Januari 2027 pukul 10.00 - 13.00 WIB di The Sultan Convention Center Palembang.\n\n` +
         `Buka undangan digital:\n${url}\n\n` +
-        `Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.`;
+        `Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\n#jadimasaDEVAnRAJU\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.`;
       waShareBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
     }
   }
