@@ -469,14 +469,39 @@
     const url = new URL(endpoint);
     if (older && nextBefore) url.searchParams.set("before", nextBefore);
     try {
-      const res = await fetch(url);
+      const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) throw new Error("fetch_failed");
       const data = await res.json();
-      const prevSize = wishes.size;
-      for (const w of data.wishes || []) wishes.set(w.id, w);
-      if (!loadedOlder || older) nextBefore = data.nextBefore || null;
-      if (older) loadedOlder = true;
-      if (wishes.size !== prevSize || older || wishes.size === 0) renderWishes();
+      if (!data || data.error) throw new Error(data?.error || "fetch_failed");
+      const incoming = data.wishes || [];
+      if (!older && !loadedOlder) {
+        const nextMap = new Map();
+        for (const w of incoming) nextMap.set(w.id, w);
+        const same =
+          nextMap.size === wishes.size &&
+          [...nextMap.entries()].every(([id, w]) => {
+            const old = wishes.get(id);
+            return (
+              old &&
+              old.name === w.name &&
+              old.message === w.message &&
+              old.attendance === w.attendance &&
+              old.submitted_at === w.submitted_at
+            );
+          });
+        wishes.clear();
+        for (const [id, w] of nextMap) wishes.set(id, w);
+        nextBefore = data.nextBefore || null;
+        if (!same || wishes.size === 0) renderWishes();
+      } else {
+        const prevSize = wishes.size;
+        for (const w of incoming) wishes.set(w.id, w);
+        if (older) {
+          nextBefore = data.nextBefore || null;
+          loadedOlder = true;
+        }
+        if (wishes.size !== prevSize || older) renderWishes();
+      }
       if (loadErrorEl) loadErrorEl.hidden = true;
     } catch {
       if (loadErrorEl) {
@@ -518,11 +543,15 @@
       try {
         const res = await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ ...details, submission: pendingSubmission.id }),
         });
         if (!res.ok) throw new Error("send_failed");
-        const { wish } = await res.json();
+        const payload = await res.json();
+        if (!payload || payload.error || !payload.wish) {
+          throw new Error(payload?.error || "send_failed");
+        }
+        const { wish } = payload;
         wishes.set(wish.id, wish);
         pendingSubmission = undefined;
         form.reset();
