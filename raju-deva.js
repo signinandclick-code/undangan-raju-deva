@@ -10,6 +10,12 @@
   window.scrollTo(0, 0);
 
   const params = new URLSearchParams(window.location.search);
+  if (params.has("v") && history.replaceState) {
+    params.delete("v");
+    const cleanQuery = params.toString();
+    const cleanUrl = window.location.pathname + (cleanQuery ? `?${cleanQuery}` : "") + window.location.hash;
+    history.replaceState(null, "", cleanUrl);
+  }
   const rawGuest = (params.get("to") || params.get("kepada") || "").trim();
   const guestDisplay = rawGuest || "Tamu Undangan";
 
