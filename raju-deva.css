@@ -18,6 +18,8 @@
   --border-gold: rgba(200, 157, 84, 0.42);
   --border-maroon: rgba(126, 17, 23, 0.24);
   --shadow-soft: 0 14px 36px rgba(107, 38, 34, 0.12);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
   --font-display: "Playfair Display", "Zen Antique", Georgia, serif;
   --font-serif: "Libre Caslon Text", Georgia, serif;
   --font-script: "Pinyon Script", cursive;
@@ -102,13 +104,14 @@ button {
   align-items: center;
   justify-content: center;
   background: var(--cream-soft);
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+  transition: transform 1.05s var(--ease-silk), opacity 0.85s ease 0.12s, visibility 1.05s ease;
   overflow: hidden;
+  will-change: transform, opacity;
 }
 
 .cover-overlay.is-open {
+  transform: translateY(-104%);
   opacity: 0;
-  transform: scale(1.04);
   visibility: hidden;
   pointer-events: none;
 }
@@ -169,13 +172,22 @@ button {
   z-index: 2;
 }
 
-/* Edge-anchored animated watercolor botanical layers (NEVER floating mid-air) */
-.floral-layer {
+/* ==========================================================================
+   TWO-LAYER BOTANICAL SYSTEM (Outer .floral-slot = Entrance, Inner .floral-art = Living Sway)
+   Separating entrance from sway guarantees ZERO snap or jump on any browser.
+   ========================================================================== */
+.floral-slot {
   position: absolute;
   pointer-events: none;
   z-index: 4;
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
+}
+
+.floral-art {
+  width: 100%;
+  height: auto;
   filter: drop-shadow(0 6px 14px rgba(96, 26, 26, 0.12));
+  will-change: transform;
 }
 
 .fl-tl {
@@ -183,8 +195,11 @@ button {
   left: -14px;
   width: 44%;
   max-width: 195px;
+}
+
+.fl-tl .floral-art {
   transform-origin: top left;
-  animation: swayTL 7.2s ease-in-out infinite alternate;
+  animation: swayTL 7.4s ease-in-out infinite alternate;
 }
 
 .fl-tr {
@@ -192,8 +207,11 @@ button {
   right: -14px;
   width: 44%;
   max-width: 195px;
+}
+
+.fl-tr .floral-art {
   transform-origin: top right;
-  animation: swayTR 7.8s ease-in-out infinite alternate;
+  animation: swayTR 8.0s ease-in-out infinite alternate;
 }
 
 .fl-ml {
@@ -201,6 +219,9 @@ button {
   left: -12px;
   width: 24%;
   max-width: 108px;
+}
+
+.fl-ml .floral-art {
   transform-origin: left center;
   animation: swayLeft 8.6s ease-in-out infinite alternate;
 }
@@ -210,6 +231,9 @@ button {
   right: -12px;
   width: 24%;
   max-width: 108px;
+}
+
+.fl-mr .floral-art {
   transform-origin: right center;
   animation: swayRight 9.1s ease-in-out infinite alternate;
 }
@@ -219,8 +243,11 @@ button {
   left: -14px;
   width: 46%;
   max-width: 205px;
+}
+
+.fl-bl .floral-art {
   transform-origin: bottom left;
-  animation: swayBL 6.8s ease-in-out infinite alternate;
+  animation: swayBL 6.9s ease-in-out infinite alternate;
 }
 
 .fl-br {
@@ -228,38 +255,145 @@ button {
   right: -14px;
   width: 46%;
   max-width: 205px;
+}
+
+.fl-br .floral-art {
   transform-origin: bottom right;
-  animation: swayBR 7.4s ease-in-out infinite alternate;
+  animation: swayBR 7.5s ease-in-out infinite alternate;
 }
 
 @keyframes swayTL {
-  0% { transform: rotate(-1.6deg) translate(0, 0); }
+  0% { transform: rotate(-1.5deg) translate(0, 0); }
   100% { transform: rotate(2.1deg) translate(3px, 4px); }
 }
 
 @keyframes swayTR {
-  0% { transform: rotate(1.6deg) translate(0, 0); }
+  0% { transform: rotate(1.5deg) translate(0, 0); }
   100% { transform: rotate(-2.1deg) translate(-3px, 4px); }
 }
 
 @keyframes swayLeft {
-  0% { transform: rotate(-1.8deg) translateY(0); }
-  100% { transform: rotate(2.4deg) translateY(-5px); }
+  0% { transform: rotate(-1.7deg) translateY(0); }
+  100% { transform: rotate(2.3deg) translateY(-5px); }
 }
 
 @keyframes swayRight {
-  0% { transform: rotate(1.8deg) translateY(0); }
-  100% { transform: rotate(-2.4deg) translateY(-5px); }
+  0% { transform: rotate(1.7deg) translateY(0); }
+  100% { transform: rotate(-2.3deg) translateY(-5px); }
 }
 
 @keyframes swayBL {
-  0% { transform: rotate(-1.5deg) translate(0, 0); }
-  100% { transform: rotate(2.2deg) translate(4px, -3px); }
+  0% { transform: rotate(-1.4deg) translate(0, 0); }
+  100% { transform: rotate(2.1deg) translate(4px, -3px); }
 }
 
 @keyframes swayBR {
-  0% { transform: rotate(1.5deg) translate(0, 0); }
-  100% { transform: rotate(-2.2deg) translate(-4px, -3px); }
+  0% { transform: rotate(1.4deg) translate(0, 0); }
+  100% { transform: rotate(-2.1deg) translate(-4px, -3px); }
+}
+
+/* ==========================================================================
+   ACT 1: COVER (#coverluar) 1-BY-1 ENTRANCE CHOREOGRAPHY ON PAGE LOAD
+   ========================================================================== */
+html.has-motion .cover-backdrop {
+  opacity: 0.25;
+  transform: scale(1.14);
+  transition: transform 3.8s var(--ease-cinematic), opacity 1.1s ease;
+}
+
+html.has-motion .cover-overlay.cover-ready .cover-backdrop {
+  opacity: 0.92;
+  transform: scale(1);
+}
+
+html.has-motion .cover-strip-top {
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: transform 0.95s var(--ease-silk) 0.08s, opacity 0.75s ease 0.08s;
+}
+
+html.has-motion .cover-strip-bottom {
+  opacity: 0;
+  transform: translateY(100%) scaleY(-1);
+  transition: transform 0.95s var(--ease-silk) 0.14s, opacity 0.75s ease 0.14s;
+}
+
+html.has-motion .cover-overlay.cover-ready .cover-strip-top {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.has-motion .cover-overlay.cover-ready .cover-strip-bottom {
+  opacity: 1;
+  transform: translateY(0) scaleY(-1);
+}
+
+html.has-motion .cover-floral {
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 1.3s var(--ease-silk) var(--fl-delay, 0s),
+    transform 1.5s var(--ease-silk) var(--fl-delay, 0s),
+    filter 1.3s var(--ease-silk) var(--fl-delay, 0s);
+}
+
+html.has-motion .cover-floral.fl-tl { transform: translate(-48px, -38px) scale(0.82); }
+html.has-motion .cover-floral.fl-tr { transform: translate(48px, -38px) scale(0.82); }
+html.has-motion .cover-floral.fl-ml { transform: translateX(-46px) scale(0.86); }
+html.has-motion .cover-floral.fl-mr { transform: translateX(46px) scale(0.86); }
+html.has-motion .cover-floral.fl-bl { transform: translate(-44px, 44px) scale(0.82); }
+html.has-motion .cover-floral.fl-br { transform: translate(44px, 44px) scale(0.82); }
+
+html.has-motion .cover-overlay.cover-ready .cover-floral {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(0, 0) scale(1);
+}
+
+html.has-motion .cover-step {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  transition:
+    opacity 1.15s var(--ease-silk) var(--step-delay, 0s),
+    transform 1.28s var(--ease-silk) var(--step-delay, 0s),
+    filter 1.15s var(--ease-silk) var(--step-delay, 0s);
+}
+
+html.has-motion .cover-step[data-cover-anim="zoomBlur"] {
+  transform: scale(0.86) translateY(14px);
+  filter: blur(4px);
+}
+
+html.has-motion .cover-step[data-cover-anim="fadeUp"] {
+  transform: translateY(22px);
+}
+
+html.has-motion .cover-step[data-cover-anim="cardReveal"] {
+  transform: translateY(24px) scale(0.95);
+}
+
+html.has-motion .cover-step[data-cover-anim="fadeUpScale"] {
+  transform: translateY(16px) scale(0.92);
+}
+
+html.has-motion .cover-overlay.cover-ready .cover-step {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Soft invitation pulse on the Open button once cover completes */
+.cover-overlay.cover-ready .btn-open-invite {
+  animation: invitePulse 2.8s ease-in-out 3.1s infinite;
+}
+
+@keyframes invitePulse {
+  0%, 100% {
+    box-shadow: 0 8px 22px rgba(126, 17, 23, 0.28), 0 0 0 0 rgba(200, 157, 84, 0.42);
+  }
+  50% {
+    box-shadow: 0 11px 28px rgba(126, 17, 23, 0.36), 0 0 0 8px rgba(200, 157, 84, 0);
+  }
 }
 
 .cover-content {
@@ -431,6 +565,15 @@ button {
     opacity: 0.88;
   }
 
+  html.has-motion .desktop-showcase .scene-backdrop {
+    transform: scale(1.14);
+    transition: transform 4.5s var(--ease-cinematic) 0.1s;
+  }
+
+  html.has-motion .desktop-showcase.motion-active .scene-backdrop {
+    transform: scale(1);
+  }
+
   .desktop-showcase-inner {
     position: relative;
     z-index: 8;
@@ -443,6 +586,19 @@ button {
     border-radius: 260px 260px 24px 24px;
     max-width: 440px;
     box-shadow: var(--shadow-soft);
+  }
+
+  html.has-motion .desktop-showcase-inner {
+    opacity: 0;
+    transform: scale(0.88) translateY(20px);
+    filter: blur(4px);
+    transition: opacity 1.05s var(--ease-silk) 0.78s, transform 1.15s var(--ease-silk) 0.78s, filter 1.05s var(--ease-silk) 0.78s;
+  }
+
+  html.has-motion .desktop-showcase.motion-active .desktop-showcase-inner {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
   }
 
   .desktop-showcase-inner .cover-mahkota {
@@ -461,7 +617,7 @@ button {
 }
 
 /* ==========================================================================
-   SECTION 1: 2.5D LAYERED MOTION OPENING (#coverdalam)
+   ACT 2: SECTION 1 — 2.5D LAYERED MOTION OPENING (#coverdalam & Desktop Panel)
    ========================================================================== */
 .hero-motion {
   position: relative;
@@ -475,42 +631,59 @@ button {
   background: var(--cream-soft);
 }
 
-.hero-motion .scene-backdrop {
-  transform: scale(1.16);
-  transition: transform 5.2s cubic-bezier(0.16, 1, 0.3, 1);
+html.has-motion .hero-motion .scene-backdrop {
+  transform: scale(1.18);
+  transition: transform 4.8s var(--ease-cinematic) 0.1s;
 }
 
-.hero-motion.motion-active .scene-backdrop {
-  transform: scale(1.0);
+html.has-motion .hero-motion.motion-active .scene-backdrop {
+  transform: scale(1);
 }
 
-/* Motion entrance Choreography for the 6 edge botanicals */
-.hero-motion .floral-layer {
+html.has-motion .hero-strip-top {
   opacity: 0;
-  transition: opacity 1.15s ease, transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(-100%);
+  transition: transform 0.95s var(--ease-silk) 0.15s, opacity 0.8s ease 0.15s;
 }
 
-.hero-motion .fl-tl { transform: translate(-45px, -35px) scale(0.86); animation: none; }
-.hero-motion .fl-tr { transform: translate(45px, -35px) scale(0.86); animation: none; }
-.hero-motion .fl-ml { transform: translateX(-48px) scale(0.88); animation: none; }
-.hero-motion .fl-mr { transform: translateX(48px) scale(0.88); animation: none; }
-.hero-motion .fl-bl { transform: translate(-42px, 42px) scale(0.86); animation: none; }
-.hero-motion .fl-br { transform: translate(42px, 42px) scale(0.86); animation: none; }
+html.has-motion .hero-strip-bottom {
+  opacity: 0;
+  transform: translateY(100%) scaleY(-1);
+  transition: transform 0.95s var(--ease-silk) 0.22s, opacity 0.8s ease 0.22s;
+}
 
-.hero-motion.motion-active .fl-tl { opacity: 1; transform: translate(0, 0) scale(1); transition-delay: 0.35s; }
-.hero-motion.motion-active .fl-tr { opacity: 1; transform: translate(0, 0) scale(1); transition-delay: 0.55s; }
-.hero-motion.motion-active .fl-ml { opacity: 1; transform: translateX(0) scale(1); transition-delay: 0.85s; }
-.hero-motion.motion-active .fl-mr { opacity: 1; transform: translateX(0) scale(1); transition-delay: 1.05s; }
-.hero-motion.motion-active .fl-bl { opacity: 1; transform: translate(0, 0) scale(1); transition-delay: 1.3s; }
-.hero-motion.motion-active .fl-br { opacity: 1; transform: translate(0, 0) scale(1); transition-delay: 1.5s; }
+html.has-motion .motion-active .hero-strip-top {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-/* Once entrance finishes, continuous living breeze kicks in */
-.hero-motion.motion-settled .fl-tl { animation: swayTL 7.2s ease-in-out infinite alternate; }
-.hero-motion.motion-settled .fl-tr { animation: swayTR 7.8s ease-in-out infinite alternate; }
-.hero-motion.motion-settled .fl-ml { animation: swayLeft 8.6s ease-in-out infinite alternate; }
-.hero-motion.motion-settled .fl-mr { animation: swayRight 9.1s ease-in-out infinite alternate; }
-.hero-motion.motion-settled .fl-bl { animation: swayBL 6.8s ease-in-out infinite alternate; }
-.hero-motion.motion-settled .fl-br { animation: swayBR 7.4s ease-in-out infinite alternate; }
+html.has-motion .motion-active .hero-strip-bottom {
+  opacity: 1;
+  transform: translateY(0) scaleY(-1);
+}
+
+/* 1-by-1 Motion Entrance Choreography for Edge Botanicals */
+html.has-motion .hero-floral {
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 1.3s var(--ease-silk) var(--fl-delay, 0s),
+    transform 1.5s var(--ease-silk) var(--fl-delay, 0s),
+    filter 1.3s var(--ease-silk) var(--fl-delay, 0s);
+}
+
+html.has-motion .hero-floral.fl-tl { transform: translate(-48px, -38px) scale(0.82); }
+html.has-motion .hero-floral.fl-tr { transform: translate(48px, -38px) scale(0.82); }
+html.has-motion .hero-floral.fl-ml { transform: translateX(-48px) scale(0.86); }
+html.has-motion .hero-floral.fl-mr { transform: translateX(48px) scale(0.86); }
+html.has-motion .hero-floral.fl-bl { transform: translate(-44px, 44px) scale(0.82); }
+html.has-motion .hero-floral.fl-br { transform: translate(44px, 44px) scale(0.82); }
+
+html.has-motion .motion-active .hero-floral {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(0, 0) scale(1);
+}
 
 .hero-arch-card {
   position: relative;
@@ -519,25 +692,56 @@ button {
   max-width: 310px;
   padding: 46px 24px 44px;
   text-align: center;
-  background: rgba(255, 248, 242, 0.78);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: rgba(255, 248, 242, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 2px solid var(--maroon-deep);
   border-radius: 170px 170px 24px 24px;
   box-shadow: 0 0 0 5px rgba(255, 248, 242, 0.65), 0 0 0 6.5px var(--gold), var(--shadow-soft);
-  opacity: 0;
-  transform: scale(0.86) translateY(18px);
-  transition: opacity 1.1s ease 1.45s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.45s;
 }
 
-.hero-motion.motion-active .hero-arch-card {
+html.has-motion .hero-arch-card {
+  opacity: 0;
+  transform: scale(0.88) translateY(22px);
+  transition:
+    opacity 1.18s var(--ease-silk) 0.92s,
+    transform 1.3s var(--ease-silk) 0.92s;
+}
+
+html.has-motion .hero-motion.motion-active .hero-arch-card {
   opacity: 1;
   transform: scale(1) translateY(0);
+}
+
+/* 1-by-1 Staggered Steps Inside Hero Arch & Desktop Showcase */
+html.has-motion .hero-step {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  transition:
+    opacity 1.15s var(--ease-silk) var(--step-delay, 0s),
+    transform 1.28s var(--ease-silk) var(--step-delay, 0s),
+    filter 1.15s var(--ease-silk) var(--step-delay, 0s);
+}
+
+html.has-motion .hero-step[data-hero-anim="zoomBlur"] {
+  transform: scale(0.85) translateY(14px);
+  filter: blur(4px);
+}
+
+html.has-motion .hero-step[data-hero-anim="fadeUp"] {
+  transform: translateY(20px);
+}
+
+html.has-motion .motion-active .hero-step {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
 }
 
 .hero-arch-card .hero-mahkota {
   width: 112px;
   margin: 0 auto 10px;
+  animation: floatSoft 5.4s ease-in-out infinite alternate;
 }
 
 .hero-title-stack {
@@ -598,16 +802,21 @@ button {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--maroon-deep);
-  background: rgba(255, 248, 242, 0.82);
+  background: rgba(255, 248, 242, 0.86);
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--border-gold);
-  opacity: 0;
-  transition: opacity 0.8s ease 2.4s;
 }
 
-.hero-motion.motion-active .scroll-cue {
+html.has-motion .scroll-cue {
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity 1.05s var(--ease-silk) 2.95s, transform 1.15s var(--ease-silk) 2.95s;
+}
+
+html.has-motion .hero-motion.motion-active .scroll-cue {
   opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .scroll-cue svg {
@@ -620,13 +829,18 @@ button {
 }
 
 /* ==========================================================================
-   COMMON SECTION STYLING & SCROLL REVEAL (Montion 7 zoomIn / fadeInUp)
+   ACT 3: COMMON SECTION STYLING & GRANULAR 1-BY-1 SCROLL REVEAL (Montion 7 Feel)
    ========================================================================== */
 .section {
   position: relative;
   padding: 64px 24px;
   overflow: hidden;
   text-align: center;
+}
+
+.section-header-stack {
+  position: relative;
+  z-index: 6;
 }
 
 .section--cream {
@@ -675,28 +889,74 @@ button {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-/* Scroll Reveal Animations */
-[data-anim] {
+/* Section decorative florals target opacity */
+.section-floral {
+  opacity: var(--floral-opacity, 0.55);
+}
+
+/* Granular Scroll Reveal Animations (queued 1-by-1 in JS) */
+html.has-motion [data-anim] {
   opacity: 0;
   will-change: transform, opacity;
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 1.15s var(--ease-silk),
+    transform 1.28s var(--ease-silk),
+    filter 1.15s var(--ease-silk);
 }
 
-[data-anim="zoomIn"] {
-  transform: scale(0.9);
+html.has-motion [data-anim="zoomBlur"] {
+  transform: scale(0.86) translateY(16px);
+  filter: blur(4px);
 }
 
-[data-anim="fadeInUp"] {
-  transform: translateY(28px);
+html.has-motion [data-anim="fadeUp"] {
+  transform: translateY(24px);
 }
 
-[data-anim="fadeInDown"] {
-  transform: translateY(-22px);
+html.has-motion [data-anim="fadeDown"] {
+  transform: translateY(-20px);
 }
 
-[data-anim].is-visible {
+html.has-motion [data-anim="cardReveal"] {
+  transform: translateY(24px) scale(0.96);
+}
+
+html.has-motion [data-anim="scaleLine"] {
+  transform: scaleX(0.2);
+}
+
+html.has-motion [data-anim="floralTL"] {
+  transform: translate(-38px, -28px) scale(0.85);
+}
+
+html.has-motion [data-anim="floralTR"] {
+  transform: translate(38px, -28px) scale(0.85);
+}
+
+html.has-motion [data-anim="floralML"] {
+  transform: translateX(-38px) scale(0.87);
+}
+
+html.has-motion [data-anim="floralMR"] {
+  transform: translateX(38px) scale(0.87);
+}
+
+html.has-motion [data-anim="floralBL"] {
+  transform: translate(-38px, 32px) scale(0.85);
+}
+
+html.has-motion [data-anim="floralBR"] {
+  transform: translate(38px, 32px) scale(0.85);
+}
+
+html.has-motion [data-anim].is-visible {
   opacity: 1;
   transform: none;
+  filter: blur(0);
+}
+
+html.has-motion .section-floral[data-anim].is-visible {
+  opacity: var(--floral-opacity, 0.55);
 }
 
 /* ==========================================================================
@@ -704,6 +964,7 @@ button {
    ========================================================================== */
 .arch-photo-frame {
   position: relative;
+  z-index: 6;
   width: 248px;
   height: 332px;
   margin: 0 auto 28px;
@@ -919,15 +1180,7 @@ button {
   font-size: 1.55rem;
   font-weight: 600;
   color: var(--maroon-deep);
-  margin: 0 0 4px;
-}
-
-.event-status-note {
-  font-family: var(--font-serif);
-  font-size: 0.86rem;
-  font-style: italic;
-  color: var(--maroon);
-  margin: 0 0 14px;
+  margin: 0 0 8px;
 }
 
 .event-date-row {
@@ -1515,18 +1768,33 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floral-layer,
+  .floral-art,
   .cover-mahkota,
+  .hero-arch-card .hero-mahkota,
+  .cover-overlay.cover-ready .btn-open-invite,
   .music-fab.is-playing svg,
   .scroll-cue svg {
     animation: none !important;
   }
-  [data-anim],
-  .hero-motion .floral-layer,
-  .hero-arch-card,
-  .scroll-cue {
+  html.has-motion .cover-backdrop,
+  html.has-motion .cover-strip-top,
+  html.has-motion .cover-strip-bottom,
+  html.has-motion .cover-floral,
+  html.has-motion .cover-step,
+  html.has-motion .hero-strip-top,
+  html.has-motion .hero-strip-bottom,
+  html.has-motion .hero-floral,
+  html.has-motion .hero-arch-card,
+  html.has-motion .hero-step,
+  html.has-motion .desktop-showcase-inner,
+  html.has-motion .scroll-cue,
+  html.has-motion [data-anim] {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
+  }
+  html.has-motion .section-floral[data-anim] {
+    opacity: var(--floral-opacity, 0.55) !important;
   }
 }

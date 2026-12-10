@@ -2,8 +2,13 @@
 
 (() => {
   /* ========================================================================
-     1. PERSONALIZED GUEST NAME (?to=Nama+Tamu)
+     1. PERSONALIZED GUEST NAME (?to=Nama+Tamu) & START AT TOP
      ======================================================================== */
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+
   const params = new URLSearchParams(window.location.search);
   const rawGuest = (params.get("to") || params.get("kepada") || "").trim();
   const guestDisplay = rawGuest || "Tamu Undangan";
@@ -17,15 +22,36 @@
   }
 
   /* ========================================================================
-     2. COVER OPEN, MUSIC (KASIH PUTIH), & 2.5D MOTION CHOREOGRAPHY
+     2. ACT 1 — CHOREOGRAPHED 1-BY-1 COVER ENTRANCE ON INITIAL LOAD
      ======================================================================== */
   const cover = document.getElementById("coverluar");
   const openBtn = document.getElementById("bukaUndangan");
   const heroMotion = document.getElementById("coverdalam");
+  const desktopShowcase = document.getElementById("desktopShowcase");
   const audio = document.getElementById("bgMusic");
   const musicBtn = document.getElementById("musicToggle");
   let isPlaying = false;
+  let invitationOpened = false;
 
+  function triggerCoverEntrance() {
+    if (!cover) return;
+    // Double rAF guarantees initial hidden state is painted first before CSS transitions fire
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        cover.classList.add("cover-ready");
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", triggerCoverEntrance, { once: true });
+  } else {
+    triggerCoverEntrance();
+  }
+
+  /* ========================================================================
+     3. ACT 2 — COVER CURTAIN LIFT, MUSIC (KASIH PUTIH), & 2.5D HERO MOTION
+     ======================================================================== */
   function setMusicState(playing) {
     isPlaying = playing;
     if (!musicBtn) return;
@@ -47,20 +73,22 @@
   }
 
   function openInvitation() {
-    if (!cover) return;
+    if (!cover || invitationOpened) return;
+    invitationOpened = true;
+    window.scrollTo(0, 0);
+
     cover.classList.add("is-open");
     document.body.classList.remove("locked");
     if (musicBtn) musicBtn.classList.remove("is-hidden");
 
-    // Start 2.5D layered Palembang motion opening
-    if (heroMotion) {
-      requestAnimationFrame(() => {
-        heroMotion.classList.add("motion-active");
-        window.setTimeout(() => {
-          heroMotion.classList.add("motion-settled");
-        }, 2800);
-      });
-    }
+    // Kick off 2.5D layered Palembang opening & desktop panel right as curtain lifts
+    window.setTimeout(() => {
+      if (heroMotion) heroMotion.classList.add("motion-active");
+      if (desktopShowcase) desktopShowcase.classList.add("motion-active");
+    }, 120);
+
+    // Activate scroll-triggered 1-by-1 queue ONLY after invitation is actually opened
+    window.setTimeout(initScrollChoreography, 450);
 
     tryPlayAudio();
     loadWishes();
@@ -85,30 +113,155 @@
   }
 
   /* ========================================================================
-     3. SCROLL-TRIGGERED ANIMATIONS (IntersectionObserver)
+     4. ACT 3 — SEQUENTIAL 1-BY-1 SCROLL CHOREOGRAPHY QUEUE
+        Elements entering the viewport together cascade smoothly 1-by-1 in DOM
+        reading order instead of popping in all at once.
      ======================================================================== */
-  const animatedNodes = document.querySelectorAll("[data-anim]");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const delay = entry.target.getAttribute("data-delay");
-            if (delay) entry.target.style.transitionDelay = delay + "ms";
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+  const animatedNodes = [...document.querySelectorAll("[data-anim]")];
+  const nodeOrder = new Map(animatedNodes.map((el, i) => [el, i]));
+  const queuedSet = new Set();
+  const revealQueue = [];
+  let drainTimer = null;
+
+  function drainRevealQueue() {
+    drainTimer = null;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+
+    while (revealQueue.length) {
+      const next = revealQueue.shift();
+      queuedSet.delete(next);
+
+      if (next.classList.contains("is-visible")) continue;
+
+      const rect = next.getBoundingClientRect();
+      // Already scrolled past above viewport: reveal immediately without consuming queue time
+      if (rect.bottom < -20) {
+        next.classList.add("is-visible");
+        continue;
+      }
+      // Scrolled back strictly below viewport: skip cleanly
+      if (rect.top > vh + 80) {
+        continue;
+      }
+
+      // Currently on screen: reveal this ONE item smoothly, then pace the next calmly
+      next.classList.add("is-visible");
+      const stepMs = next.classList.contains("gallery-item") ? 190 : 240;
+      drainTimer = window.setTimeout(drainRevealQueue, stepMs);
+      return;
+    }
+  }
+
+  function enqueueVisible(nodes) {
+    if (!nodes.length) return;
+    nodes.sort((a, b) => (nodeOrder.get(a) || 0) - (nodeOrder.get(b) || 0));
+
+    let added = false;
+    for (const node of nodes) {
+      if (node.classList.contains("is-visible") || queuedSet.has(node)) continue;
+      const rect = node.getBoundingClientRect();
+      // If user jumped far past this element already, reveal immediately so queue stays snappy
+      if (rect.bottom < -20) {
+        node.classList.add("is-visible");
+        continue;
+      }
+      queuedSet.add(node);
+      revealQueue.push(node);
+      added = true;
+    }
+
+    if (added) {
+      revealQueue.sort((a, b) => (nodeOrder.get(a) || 0) - (nodeOrder.get(b) || 0));
+      if (!drainTimer) {
+        drainRevealQueue();
+      }
+    }
+  }
+
+  function scanViewportAnimations() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const triggerLine = vh * 0.94;
+    const entering = [];
+
+    for (const node of animatedNodes) {
+      const rect = node.getBoundingClientRect();
+      if (rect.top <= triggerLine && rect.bottom >= -40) {
+        if (!node.classList.contains("is-visible") && !queuedSet.has(node)) {
+          entering.push(node);
+        }
+      } else if (rect.top > vh + 80) {
+        // Strictly below viewport (user scrolled back up): reset so scrolling down replays neatly 1-by-1
+        if (node.classList.contains("is-visible")) {
+          node.classList.remove("is-visible");
+        }
+        if (queuedSet.has(node)) {
+          queuedSet.delete(node);
+          const idx = revealQueue.indexOf(node);
+          if (idx !== -1) revealQueue.splice(idx, 1);
+        }
+      } else if (rect.bottom < -40 && !node.classList.contains("is-visible")) {
+        // Scrolled completely above viewport: ensure never stuck hidden when scrolling back up
+        node.classList.add("is-visible");
+      }
+    }
+
+    if (entering.length) {
+      enqueueVisible(entering);
+    }
+  }
+
+  function initScrollChoreography() {
+    if (!animatedNodes.length) return;
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      animatedNodes.forEach((n) => n.classList.add("is-visible"));
+      return;
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entering = [];
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entering.push(entry.target);
+            } else if (entry.boundingClientRect.top > window.innerHeight + 80) {
+              entry.target.classList.remove("is-visible");
+              if (queuedSet.has(entry.target)) {
+                queuedSet.delete(entry.target);
+                const idx = revealQueue.indexOf(entry.target);
+                if (idx !== -1) revealQueue.splice(idx, 1);
+              }
+            }
           }
+          if (entering.length) enqueueVisible(entering);
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -6% 0px" }
+      );
+      animatedNodes.forEach((node) => observer.observe(node));
+    }
+
+    // Lightweight scroll listener ensures fast flings & resets always catch cleanly
+    let scrollTicking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            scanViewportAnimations();
+            scrollTicking = false;
+          });
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
+      { passive: true }
     );
-    animatedNodes.forEach((node) => observer.observe(node));
-  } else {
-    animatedNodes.forEach((node) => node.classList.add("is-visible"));
+
+    scanViewportAnimations();
   }
 
   /* ========================================================================
-     4. COUNTDOWN TO RESEPSI: MINGGU, 17 JANUARI 2027 08:00 WIB (+07:00)
+     5. COUNTDOWN TO RESEPSI: MINGGU, 17 JANUARI 2027 08:00 WIB (+07:00)
      ======================================================================== */
   const targetMs = Date.parse("2027-01-17T08:00:00+07:00");
   const cdDays = document.getElementById("cdDays");
@@ -143,7 +296,7 @@
   window.setInterval(updateCountdown, 1000);
 
   /* ========================================================================
-     5. GALLERY LIGHTBOX
+     6. GALLERY LIGHTBOX
      ======================================================================== */
   const galleryButtons = [...document.querySelectorAll(".gallery-item")];
   const lightbox = document.getElementById("lightbox");
@@ -186,7 +339,7 @@
   });
 
   /* ========================================================================
-     6. LIVE CROSS-DEVICE GUESTBOOK (DOA & UCAPAN — ZERO DUMMY DATA)
+     7. LIVE CROSS-DEVICE GUESTBOOK (DOA & UCAPAN — ZERO DUMMY DATA)
      ======================================================================== */
   const guestbook = document.querySelector(".guestbook");
   const form = document.getElementById("wishForm");
@@ -330,7 +483,7 @@
   }
 
   /* ========================================================================
-     7. SHARE HELPER MODAL (?to=Nama+Tamu GENERATOR)
+     8. SHARE HELPER MODAL (?to=Nama+Tamu GENERATOR)
      ======================================================================== */
   const openShareBtn = document.getElementById("openShareModal");
   const shareModal = document.getElementById("shareModal");
