@@ -445,6 +445,10 @@ button {
     box-shadow: var(--shadow-soft);
   }
 
+  .desktop-showcase-inner .cover-mahkota {
+    margin: 0 auto 10px;
+  }
+
   .desktop-showcase-inner .couple-script {
     font-size: 4.4rem;
   }
