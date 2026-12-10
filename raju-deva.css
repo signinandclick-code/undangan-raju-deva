@@ -407,11 +407,26 @@ html.has-motion .cover-overlay.cover-ready .cover-step {
   gap: 8px;
 }
 
+.cover-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
 .cover-mahkota {
-  width: 134px;
+  width: 106px;
   height: auto;
-  margin-bottom: 4px;
+  margin-bottom: 0;
   animation: floatSoft 5.4s ease-in-out infinite alternate;
+}
+
+.cover-rd-monogram {
+  width: 66px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 3px 10px rgba(126, 17, 23, 0.14));
 }
 
 .desktop-rd-monogram {
@@ -430,27 +445,38 @@ html.has-motion .cover-overlay.cover-ready .cover-step {
   animation: floatSoft 5.4s ease-in-out infinite alternate;
 }
 
-/* Cover Editorial Hashtag Line (#jadimasaDEVAnRAJU — airy, no chunky pill) */
-.cover-hashtag-line {
+/* Cover Maroon Hashtag Badge (#jadimasaDEVAnRAJU — matching Buka Undangan burgundy fill) */
+.cover-hashtag-wrap {
+  margin: 2px 0 12px;
+}
+
+.hashtag-badge-red {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 0 0 12px;
-}
-
-.hashtag-hairline {
-  width: 22px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-
-.hashtag-inline-text {
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1.2px solid var(--gold);
+  background: linear-gradient(135deg, var(--maroon-deep), var(--maroon));
+  color: #fff8f2;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--maroon-deep);
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 20px rgba(126, 17, 23, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, background 0.22s ease;
+}
+
+.hashtag-badge-red:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.hashtag-badge-red.is-copied {
+  background: #1f6b44;
+  border-color: #2f8c5b;
+  color: #fff;
 }
 
 /* Signature Hashtag Accent (Hero & Closing — refined gold-rimmed label, clickable to copy) */
